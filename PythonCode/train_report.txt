@@ -1,0 +1,23 @@
+Accuracy: 0.6875
+
+Class distribution (full): {'food': 9, 'saving': 9, 'transport': 8, 'medical': 7, 'Groceries': 6, 'rent': 5, 'utilities': 5, 'shopping': 5, 'salary': 4, 'family': 2, 'Travel': 2}
+
+Train class counts: {7: 7, 3: 7, 9: 6, 4: 5, 0: 4, 10: 4, 5: 4, 8: 4, 6: 3, 1: 1, 2: 1}
+
+              precision    recall  f1-score   support
+
+   Groceries       1.00      0.50      0.67         2
+      Travel       0.00      0.00      0.00         1
+      family       0.25      1.00      0.40         1
+        food       1.00      0.50      0.67         2
+     medical       1.00      0.50      0.67         2
+        rent       1.00      1.00      1.00         1
+      salary       1.00      1.00      1.00         1
+      saving       1.00      0.50      0.67         2
+    shopping       0.50      1.00      0.67         1
+   transport       0.67      1.00      0.80         2
+   utilities       1.00      1.00      1.00         1
+
+    accuracy                           0.69        16
+   macro avg       0.77      0.73      0.68        16
+weighted avg       0.82      0.69      0.69        16

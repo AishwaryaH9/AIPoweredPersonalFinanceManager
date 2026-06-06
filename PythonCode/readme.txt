@@ -1,0 +1,1 @@
+npx react-scripts start --reset -cache

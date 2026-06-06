@@ -1,0 +1,1 @@
+Sample images used in UI: Signup.png and original.webp (if present)

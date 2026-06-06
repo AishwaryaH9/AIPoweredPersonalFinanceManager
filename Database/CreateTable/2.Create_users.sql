@@ -1,0 +1,11 @@
+USE FinanceDB
+
+CREATE TABLE users (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    name NVARCHAR(100) NOT NULL,
+    email NVARCHAR(150) NOT NULL UNIQUE,
+    phone NVARCHAR(20),
+    password NVARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT GETDATE()
+);
+GO

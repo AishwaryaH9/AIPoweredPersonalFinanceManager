@@ -1,0 +1,540 @@
+{
+  "info": {
+    "name": "Personal Finance Manager API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "finance-manager-collection-001"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/auth/signup",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "auth",
+            "signup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aishwarya\",\n  \"email\": \"aish@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"mypassword\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/auth/login",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aish@example.com\",\n  \"password\": \"mypassword\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Request Password Reset",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/auth/request-password-reset",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "auth",
+            "request-password-reset"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aish@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/auth/reset-password",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "auth",
+            "reset-password"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"reset-token\",\n  \"new_password\": \"newpass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Add Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/transactions",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "transactions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category_id\": 2,\n  \"amount\": 500,\n  \"type\": \"expense\",\n  \"date\": \"2025-09-16\",\n  \"description\": \"Dinner at restaurant\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get User Transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/transactions/1",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "transactions",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Transaction by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/transactions/1",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "transactions",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Transaction",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/transactions/1",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "transactions",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category_id\": 2,\n  \"amount\": 600,\n  \"type\": \"expense\",\n  \"date\": \"2025-09-16\",\n  \"description\": \"Updated dinner cost\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Transaction",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/transactions/1",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "transactions",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/transactions/filter?category=Food&from=2025-09-01&to=2025-09-30",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "transactions",
+            "filter?category=Food&from=2025-09-01&to=2025-09-30"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Unusual Spending",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/insights/unusual-spending",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "insights",
+            "unusual-spending"
+          ]
+        }
+      }
+    },
+    {
+      "name": "AI Suggestions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/insights/suggestions",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "insights",
+            "suggestions"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Calculate Tax",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/taxes/calculate",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "taxes",
+            "calculate"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"financial_year\": \"2025-26\",\n  \"regime\": \"old\",\n  \"gross_income\": 1200000,\n  \"deductions\": {\n    \"80C\": 150000,\n    \"80D\": 25000\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Tax Records",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/taxes",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "taxes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Tax Record by Year",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/taxes/2025-26",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "taxes",
+            "2025-26"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tax Regime Comparison",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/taxes/comparison",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "taxes",
+            "comparison"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Download Tax Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/taxes/summary/download",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "taxes",
+            "summary",
+            "download"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Income vs Expense Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/reports/income-vs-expense",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "reports",
+            "income-vs-expense"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Category Breakdown Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/reports/category-breakdown",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "reports",
+            "category-breakdown"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Export Reports",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer sample-jwt-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/reports/export?format=pdf",
+          "host": [
+            "http://localhost:5000"
+          ],
+          "path": [
+            "reports",
+            "export?format=pdf"
+          ]
+        }
+      }
+    }
+  ]
+}
